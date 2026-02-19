@@ -1,0 +1,11 @@
+[
+  {
+    "action": "set_theme",
+    "undo": {
+      "action": "set_theme",
+      "params": {
+        "theme": "default"
+      }
+    }
+  }
+]

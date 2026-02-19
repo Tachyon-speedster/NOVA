@@ -1,0 +1,27 @@
+def log_action(action_name, undo_data):
+    if not os.path.exists("logs"):
+        os.makedirs("logs")
+
+    if not os.path.exists(LOG_FILE):
+        with open(LOG_FILE, "w") as f:
+            json.dump([], f)
+
+    # Safe load
+    try:
+        with open(LOG_FILE, "r") as f:
+            content = f.read().strip()
+            if not content:
+                logs = []
+            else:
+                logs = json.loads(content)
+    except json.JSONDecodeError:
+        logs = []
+
+    logs.append({
+        "action": action_name,
+        "undo": undo_data
+    })
+
+    with open(LOG_FILE, "w") as f:
+        json.dump(logs, f, indent=4)
+
